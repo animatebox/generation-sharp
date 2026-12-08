@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generation Sharp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.58);
+        --page-soft: rgba(243, 241, 236, 0.34);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100%;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        font-optical-sizing: auto;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.5rem;
+        right: 1.5rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--page-soft);
+        pointer-events: none;
+      }
+
+      .stage {
+        width: min(720px, calc(100% - 3.5rem));
+        margin: 0 auto;
+        padding: 18vh 0 32vh;
+      }
+
+      .block {
+        min-height: 88vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 3rem 0;
+      }
+
+      .block--alt {
+        background: #141416;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: max(1.75rem, calc(50vw - 360px));
+        box-sizing: border-box;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .stack--loose {
+        gap: 2.75rem;
+      }
+
+      .gs-body {
+        max-width: 36ch;
+        --ab-gs-size: clamp(1.2rem, 2.15vw, 1.45rem);
+        --ab-gs-weight: 400;
+        --ab-gs-leading: 1.48;
+        --ab-gs-tracking: -0.01em;
+        --ab-gs-color: rgba(243, 241, 236, 0.92);
+      }
+
+      .gs-headline {
+        max-width: 11ch;
+        --ab-gs-size: clamp(3.25rem, 11vw, 6rem);
+        --ab-gs-weight: 500;
+        --ab-gs-leading: 0.92;
+        --ab-gs-tracking: 0.04em;
+        --ab-gs-color: var(--page-fg);
+      }
+
+      .gs-note {
+        max-width: 32ch;
+        --ab-gs-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        --ab-gs-weight: 400;
+        --ab-gs-leading: 1.55;
+        --ab-gs-tracking: 0;
+        --ab-gs-color: var(--page-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Click · Scroll</p>
+
+    <div class="stage">
+      <section class="block">
+        <div class="stack">
+          <div class="gs-body" id="gs-body">
+            <p data-line>AnimateBox builds motion you can ship.</p>
+            <p data-line>Generation Sharp opens as a worn pass—</p>
+            <p data-line>swollen ink, toner flecks, edges crushed hard—</p>
+            <p data-line>then each glyph steps through cleaner copies</p>
+            <p data-line>until the type locks crisp on the canvas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block block--alt">
+        <div class="stack stack--loose">
+          <div class="gs-headline" id="gs-headline">
+            <h2 data-line>GENERATION</h2>
+            <h2 data-line>SHARP</h2>
+          </div>
+          <div class="gs-note" id="gs-note">
+            <p data-line>WebGL paints the wear; DOM text holds layout.</p>
+            <p data-line>Click any block to run another sharpen pass.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="../vendor/gsap/dist/gsap.min.js"></script>
+    <script src="../vendor/gsap/dist/SplitText.min.js"></script>
+    <script src="./gl-text.js"></script>
+    <script src="./generation-sharp.js"></script>
+    <script>
+      const instances = [
+        createGenerationSharp("#gs-body", {
+          seed: 17,
+          letter: 0.032,
+          line: 0.22,
+          autoplay: true,
+        }),
+      ];
+
+      const inViewTargets = [
+        {
+          el: "#gs-headline",
+          options: { seed: 23, letter: 0.05, line: 0.2 },
+        },
+        {
+          el: "#gs-note",
+          options: { seed: 29, letter: 0.03, line: 0.18 },
+        },
+      ];
+
+      function playWhenInView(selector, options) {
+        options = options || {};
+        const root =
+          typeof selector === "string"
+            ? document.querySelector(selector)
+            : selector;
+        if (!root) return null;
+
+        const instance = createGenerationSharp(root, Object.assign({}, options, {
+          autoplay: false,
+        }));
+
+        let armed = true;
+        const playIfArmed = () => {
+          if (!armed) return;
+          armed = false;
+          instance.play();
+        };
+        const rearm = () => {
+          armed = true;
+          instance.reset();
+        };
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) playIfArmed();
+              else rearm();
+            }
+          },
+          { threshold: 0.35 },
+        );
+        io.observe(root);
+
+        const originalDestroy = instance.destroy;
+        instance.destroy = () => {
+          io.disconnect();
+          originalDestroy();
+        };
+
+        return instance;
+      }
+
+      for (const item of inViewTargets) {
+        const instance = playWhenInView(item.el, item.options);
+        if (instance) instances.push(instance);
+      }
+
+      window.addEventListener("beforeunload", () => {
+        instances.forEach((i) => i.destroy());
+      });
+    </script>
+  </body>
+</html>
